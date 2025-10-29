@@ -1,0 +1,7 @@
+<button 
+  [class]="'btn-apple ' + (variant() === 'primary' ? 'btn-apple-primary' : variant() === 'danger' ? 'btn-delete' : 'btn-apple-secondary')"
+  (click)="onClick.emit($event)"
+  [type]="type()"
+  [disabled]="disabled()">
+  <ng-content></ng-content>
+</button>
