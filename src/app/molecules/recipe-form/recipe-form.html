@@ -1,0 +1,94 @@
+<app-card padding="lg">
+  <h2 class="headline-apple mb-4 text-apple-dark">Nueva Receta</h2>
+  
+  <form [formGroup]="recipeForm" (ngSubmit)="onSubmit()" class="space-y-4">
+    <!-- Título -->
+    <div class="mb-4">
+      <label class="form-label text-apple-dark fw-semibold">Título de la Receta</label>
+      <input 
+        type="text" 
+        formControlName="title"
+        class="form-control"
+        placeholder="Ej: Lasagna de carne">
+      @if (recipeForm.get('title')?.invalid && recipeForm.get('title')?.touched) {
+        <div class="text-danger small mt-1">El título es requerido</div>
+      }
+    </div>
+
+    <!-- URL de Imagen -->
+    <div class="mb-4">
+      <label class="form-label text-apple-dark fw-semibold">URL de la Imagen</label>
+      <input 
+        type="url" 
+        formControlName="image"
+        class="form-control"
+        placeholder="https://ejemplo.com/imagen.jpg">
+      @if (recipeForm.get('image')?.invalid && recipeForm.get('image')?.touched) {
+        <div class="text-danger small mt-1">La URL de la imagen es requerida</div>
+      }
+    </div>
+
+    <!-- Ingredientes -->
+    <div class="mb-4">
+      <label class="form-label text-apple-dark fw-semibold">
+        Ingredientes (uno por línea)
+      </label>
+      <textarea 
+        formControlName="ingredientsText"
+        rows="4"
+        class="form-control"
+        placeholder="200g harina&#10;2 huevos&#10;100ml leche"></textarea>
+      @if (recipeForm.get('ingredientsText')?.invalid && recipeForm.get('ingredientsText')?.touched) {
+        <div class="text-danger small mt-1">Los ingredientes son requeridos</div>
+      }
+    </div>
+
+    <!-- Tiempo y Dificultad -->
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <label class="form-label text-apple-dark fw-semibold">Tiempo de cocción (minutos)</label>
+        <input 
+          type="number" 
+          formControlName="cookingTime"
+          min="1"
+          class="form-control">
+        @if (recipeForm.get('cookingTime')?.invalid && recipeForm.get('cookingTime')?.touched) {
+          <div class="text-danger small mt-1">Tiempo mínimo: 1 minuto</div>
+        }
+      </div>
+      
+      <div class="col-md-6">
+        <label class="form-label text-apple-dark fw-semibold">Dificultad</label>
+        <select 
+          formControlName="difficulty"
+          class="form-control">
+          <option value="Fácil">Fácil</option>
+          <option value="Medio">Medio</option>
+          <option value="Difícil">Difícil</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Instrucciones -->
+    <div class="mb-4">
+      <label class="form-label text-apple-dark fw-semibold">Instrucciones de Preparación</label>
+      <textarea 
+        formControlName="instructions"
+        rows="4"
+        class="form-control"
+        placeholder="Describe los pasos para preparar la receta..."></textarea>
+      @if (recipeForm.get('instructions')?.invalid && recipeForm.get('instructions')?.touched) {
+        <div class="text-danger small mt-1">Las instrucciones son requeridas</div>
+      }
+    </div>
+
+    <!-- Botón Submit -->
+    <div class="text-end">
+      <app-button 
+        type="submit" 
+        [disabled]="!recipeForm.valid">
+        Crear Receta
+      </app-button>
+    </div>
+  </form>
+</app-card>
