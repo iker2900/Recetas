@@ -1,0 +1,24 @@
+@if (recipes().length > 0) {
+  <div class="row">
+    @for (recipe of recipes(); track recipe.id) {
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+        <app-recipe-card 
+          [recipe]="recipe"
+          (onView)="onViewRecipe($event)"
+          (onDelete)="onDelete.emit($event)">
+        </app-recipe-card>
+      </div>
+    }
+  </div>
+} @else {
+  <div class="text-center py-5">
+    <div class="display-1 text-muted mb-4">👨‍🍳</div>
+    <h3 class="h2 fw-bold text-dark mb-3">No hay recetas todavía</h3>
+    <p class="text-muted mb-4 lead">
+      Sé el primero en crear una receta y compártela con la comunidad
+    </p>
+    <a routerLink="/add" class="btn btn-primary-custom btn-lg">
+      Crear Primera Receta
+    </a>
+  </div>
+}
