@@ -1,0 +1,92 @@
+<!-- Hero Section -->
+<section class="bg-gradient-primary text-white py-5">
+  <div class="container">
+    <div class="row align-items-center min-vh-50 py-5">
+      <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-4">Chef en Casa</h1>
+        <p class="lead mb-4 fs-5">
+          Convierte tu cocina en tu propio restaurante. Descubre, crea y comparte recetas dignas de los mejores chefs.
+        </p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a routerLink="/add" class="btn btn-light btn-lg px-4 py-3 fw-bold text-primary-custom">
+            Crear Receta
+          </a>
+          <a href="#recipes" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold">
+            Explorar Recetas
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div class="hero-illustration">
+          <span style="font-size: 8rem;">👨‍🍳⭐</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center h-100">
+          <div class="card-body py-4">
+            <div class="display-4 fw-bold text-primary-custom mb-2">{{ recipes().length }}</div>
+            <div class="text-muted fw-semibold">Recetas Totales</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center h-100">
+          <div class="card-body py-4">
+            <div class="display-4 fw-bold text-success mb-2">{{ getRecipesByDifficulty('Fácil') }}</div>
+            <div class="text-muted fw-semibold">Recetas Básicas</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center h-100">
+          <div class="card-body py-4">
+            <div class="display-4 fw-bold text-warning mb-2">{{ getRecipesByDifficulty('Medio') }}</div>
+            <div class="text-muted fw-semibold">Recetas Avanzadas</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="card border-0 shadow-sm text-center h-100">
+          <div class="card-body py-4">
+            <div class="display-4 fw-bold text-danger mb-2">{{ getRecipesByDifficulty('Difícil') }}</div>
+            <div class="text-muted fw-semibold">Recetas Expertas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Recipes Grid Section -->
+<section id="recipes" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold text-dark mb-3">Nuestras Recetas</h2>
+      <p class="text-muted lead">Descubre recetas que pondrán a prueba tus habilidades culinarias</p>
+    </div>
+    
+    <app-recipe-grid 
+      [recipes]="recipes()"
+      (onDelete)="deleteRecipe($event)">
+    </app-recipe-grid>
+  </div>
+</section>
+
+<!-- CTA Section - ANCHO COMPLETO SIN MÁRGENES -->
+<section class="bg-gradient-primary text-white py-5 mt-5">
+  <div class="container text-center">
+    <h3 class="h2 fw-bold mb-3">¿Listo para cocinar?</h3>
+    <p class="lead mb-4 opacity-75">Crea tu propia receta y compártela con nuestra comunidad</p>
+    <a routerLink="/add" class="btn btn-light btn-lg px-5 py-3 fw-bold text-primary-custom">
+      🍳 Compartir Receta
+    </a>
+  </div>
+</section>
