@@ -1,0 +1,16 @@
+<div class="section-padding">
+  <div class="container-apple">
+    <div class="text-center mb-6">
+      <h1 class="headline-apple text-apple-dark mb-3">Nueva Receta</h1>
+      <p class="subhead-apple text-apple-gray">
+        Comparte tu creación culinaria con la comunidad
+      </p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <app-recipe-form (recipeAdded)="addRecipe($event)"></app-recipe-form>
+      </div>
+    </div>
+  </div>
+</div>
